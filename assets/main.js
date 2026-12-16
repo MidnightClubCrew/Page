@@ -134,6 +134,56 @@ const TRACKS = [
     title: "I'm About",
     artist: "Chemical Surf feat. Malker",
     src: "https://ik.imagekit.io/MidnightClub/WEBSITE%20MIDNIGHT/musics/Chemical%20Surf%20feat.%20Malker%20-%20I'm%20About%20-%20Chemical%20Surf.mp3?updatedAt=1795139575383"
+  },
+  {
+    title: "Real Big (Dirty)",
+    artist: "Mannie Fresh",
+    src: "https://ik.imagekit.io/MidnightClub/WEBSITE%20MIDNIGHT/musics/Real%20big-%20mannie%20fresh%20(dirty)%20-%20Eamon%20McNeil.mp3"
+  },
+  {
+    title: "Lean Back (NFSU2) (Explicit)",
+    artist: "Terror Squad",
+    src: "https://ik.imagekit.io/MidnightClub/WEBSITE%20MIDNIGHT/musics/Terror%20Squad%20-%20Lean%20back%20(NFSU2)%20(Explicit)%20-%20need4speedmusic.mp3"
+  },
+  {
+    title: "Six Days (Tokyo Drift)",
+    artist: "Samdroid",
+    src: "https://ik.imagekit.io/MidnightClub/WEBSITE%20MIDNIGHT/musics/Tokyo%20Drift%20-%20Six%20Days%20(4K)%20-%20Samdroid.mp3"
+  },
+  {
+    title: "Act A Fool",
+    artist: "Ludacris",
+    src: "https://ik.imagekit.io/MidnightClub/WEBSITE%20MIDNIGHT/musics/Ludacris%20-%20Act%20A%20Fool%20(Official%20Music%20Video)%20-%20LudacrisVEVO.mp3"
+  },
+  {
+    title: "Still D.R.E. (feat. Snoop Dogg)",
+    artist: "Dr. Dre",
+    src: "https://ik.imagekit.io/MidnightClub/WEBSITE%20MIDNIGHT/musics/Dr.%20Dre%20-%20Still%20D.R.E.%20(feat.%20Snoop%20Dogg)%20-%2090s%20HipHop.mp3"
+  },
+  {
+    title: "Wonderful (feat. R. Kelly, Ashanti)",
+    artist: "Ja Rule",
+    src: "https://ik.imagekit.io/MidnightClub/WEBSITE%20MIDNIGHT/musics/Ja%20Rule%20-%20Wonderful%20ft.%20R.%20Kelly,%20Ashanti%20-%20JaRuleVEVO.mp3"
+  },
+  {
+    title: "Get Busy / Like Glue",
+    artist: "Sean Paul",
+    src: "https://ik.imagekit.io/MidnightClub/WEBSITE%20MIDNIGHT/musics/Sean%20Paul%20-%20Get%20Busy_Like%20Glue%20(Official%20Video)%20-%20Atlantic%20Records.mp3"
+  },
+  {
+    title: "Gangsta's Paradise",
+    artist: "Coolio",
+    src: "https://ik.imagekit.io/MidnightClub/WEBSITE%20MIDNIGHT/musics/Gangsta's%20Paradise%20-%20Coolio.mp3"
+  },
+  {
+    title: "The Next Episode (ft. Snoop Dogg, Kurupt, Nate Dogg)",
+    artist: "Dr. Dre",
+    src: "https://ik.imagekit.io/MidnightClub/WEBSITE%20MIDNIGHT/musics/Dr.%20Dre%20-%20The%20Next%20Episode%20(Official%20Music%20Video)%20ft.%20Snoop%20Dogg,%20Kurupt,%20Nate%20Dogg%20-%20DrDreVEVO.mp3"
+  },
+  {
+    title: "Ridin' (ft. Krayzie Bone)",
+    artist: "Chamillionaire",
+    src: "https://ik.imagekit.io/MidnightClub/WEBSITE%20MIDNIGHT/musics/Chamillionaire%20-%20Ridin'%20(Official%20Music%20Video)%20ft.%20Krayzie%20Bone%20-%20ChamillionaireVEVO.mp3"
   }
 ];
 
