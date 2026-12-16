@@ -126,16 +126,6 @@ document.querySelectorAll('.gallery-tab').forEach(tab => {
 /* ========== MUSIC PLAYER ========== */
 const TRACKS = [
   {
-    title: "Se Me Nota (Agarrame)",
-    artist: "Chimbala x Omega",
-    src: "https://ik.imagekit.io/MidnightClub/WEBSITE%20MIDNIGHT/musics/Chimbala%20x%20Omega%20-%20Se%20Me%20Nota%20-%20(Agarrame)%20-%20(Video%20Oficial)%20-%20ChimbalaHD.mp3"
-  },
-  {
-    title: "I'm About",
-    artist: "Chemical Surf feat. Malker",
-    src: "https://ik.imagekit.io/MidnightClub/WEBSITE%20MIDNIGHT/musics/Chemical%20Surf%20feat.%20Malker%20-%20I'm%20About%20-%20Chemical%20Surf.mp3?updatedAt=1795139575383"
-  },
-  {
     title: "Real Big (Dirty)",
     artist: "Mannie Fresh",
     src: "https://ik.imagekit.io/MidnightClub/WEBSITE%20MIDNIGHT/musics/Real%20big-%20mannie%20fresh%20(dirty)%20-%20Eamon%20McNeil.mp3"
@@ -184,6 +174,16 @@ const TRACKS = [
     title: "Ridin' (ft. Krayzie Bone)",
     artist: "Chamillionaire",
     src: "https://ik.imagekit.io/MidnightClub/WEBSITE%20MIDNIGHT/musics/Chamillionaire%20-%20Ridin'%20(Official%20Music%20Video)%20ft.%20Krayzie%20Bone%20-%20ChamillionaireVEVO.mp3"
+  },
+  {
+    title: "Se Me Nota (Agarrame)",
+    artist: "Chimbala x Omega",
+    src: "https://ik.imagekit.io/MidnightClub/WEBSITE%20MIDNIGHT/musics/Chimbala%20x%20Omega%20-%20Se%20Me%20Nota%20-%20(Agarrame)%20-%20(Video%20Oficial)%20-%20ChimbalaHD.mp3"
+  },
+  {
+    title: "I'm About",
+    artist: "Chemical Surf feat. Malker",
+    src: "https://ik.imagekit.io/MidnightClub/WEBSITE%20MIDNIGHT/musics/Chemical%20Surf%20feat.%20Malker%20-%20I'm%20About%20-%20Chemical%20Surf.mp3?updatedAt=1795139575383"
   }
 ];
 
