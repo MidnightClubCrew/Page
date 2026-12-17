@@ -1901,3 +1901,7 @@ img { height: auto; }
   .crew-card-embed { max-width: 280px; }
   .crew-notice-box { flex-direction: column; gap: 10px; }
 }
+
+/* Safety net: only the new Midnight Radio markup (home page) may render. Hides leftovers of the
+   old player if an outdated HTML file is still deployed on a sub-page. */
+.music-player:not(:has(.mp-header)) { display: none !important; }

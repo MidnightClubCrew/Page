@@ -6,22 +6,13 @@
   const status = document.getElementById('fivem-gallery-status');
   const count = document.getElementById('fivem-photo-count');
   const dialog = document.getElementById('gallery-lightbox');
-  if (!grid || !dialog) return;
+  if (!grid || !dialog || !window.MCLightbox) return;
 
   // Keep this URL and filename pattern identical to the working reference gallery.
   const ROOT = 'https://ik.imagekit.io/bassanistudio/BOVARY%20WEBSITE/';
   const MAX_INDEX = 334;
   const VARIANTS = ['jpg', 'png'];
   const photos = [];
-  const filmstrip = document.getElementById('lightbox-filmstrip');
-  const mainImage = dialog.querySelector('.lightbox-image');
-  const caption = dialog.querySelector('.lightbox-caption');
-  const counter = dialog.querySelector('.lightbox-counter');
-  const closeBtn = dialog.querySelector('.lightbox-close');
-  const prevBtn = dialog.querySelector('.lightbox-prev');
-  const nextBtn = dialog.querySelector('.lightbox-next');
-  let activeIndex = 0;
-  let lastFocus = null;
 
   // Deliberately retain literal parentheses, matching the working gallery's URL format.
   const urlFor = (number, ext) => `${ROOT}homebound%20(${number}).${ext}`;
@@ -53,7 +44,7 @@
     zoom.textContent = '＋';
 
     trigger.append(img, zoom);
-    trigger.addEventListener('click', () => open(index, trigger));
+    trigger.addEventListener('click', () => openViewer(index, trigger));
     card.appendChild(trigger);
     grid.appendChild(card);
   }
@@ -113,65 +104,14 @@
     }
   }
 
-  function buildFilmstrip() {
-    filmstrip.replaceChildren();
-    photos.forEach((photo, index) => {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'filmstrip-thumb';
-      button.setAttribute('aria-label', `Preview photo ${index + 1}`);
-      const img = document.createElement('img');
-      img.src = `${photo.url}?tr=w-180,h-110,c-at_max,f-auto,q-65`;
-      img.alt = '';
-      img.loading = 'lazy';
-      button.appendChild(img);
-      button.addEventListener('click', () => show(index));
-      filmstrip.appendChild(button);
-    });
+  function openViewer(index, trigger) {
+    const list = photos.map(photo => ({
+      full: photo.url,
+      alt: `FiveM meet photo ${photo.number}`,
+      caption: `FIVEM MEETS · PHOTO ${photo.number}`
+    }));
+    window.MCLightbox.open(list, index, trigger);
   }
-
-  function show(index) {
-    if (!photos.length) return;
-    activeIndex = (index + photos.length) % photos.length;
-    const photo = photos[activeIndex];
-    mainImage.src = photo.url;
-    mainImage.alt = `FiveM meet photo ${photo.number}`;
-    caption.textContent = `FIVEM MEETS · PHOTO ${photo.number}`;
-    counter.textContent = `${activeIndex + 1} / ${photos.length}`;
-    filmstrip.querySelectorAll('.filmstrip-thumb').forEach((thumb, i) => {
-      thumb.classList.toggle('active', i === activeIndex);
-      if (i === activeIndex) thumb.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
-    });
-  }
-
-  function open(index, trigger) {
-    lastFocus = trigger || document.activeElement;
-    if (!filmstrip.childElementCount) buildFilmstrip();
-    show(index);
-    dialog.classList.add('is-open');
-    dialog.setAttribute('aria-hidden', 'false');
-    document.body.classList.add('lightbox-open');
-    closeBtn.focus();
-  }
-
-  function close() {
-    dialog.classList.remove('is-open');
-    dialog.setAttribute('aria-hidden', 'true');
-    document.body.classList.remove('lightbox-open');
-    mainImage.removeAttribute('src');
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
-  }
-
-  closeBtn.addEventListener('click', close);
-  prevBtn.addEventListener('click', () => show(activeIndex - 1));
-  nextBtn.addEventListener('click', () => show(activeIndex + 1));
-  dialog.addEventListener('click', event => { if (event.target === dialog) close(); });
-  document.addEventListener('keydown', event => {
-    if (!dialog.classList.contains('is-open')) return;
-    if (event.key === 'Escape') close();
-    else if (event.key === 'ArrowLeft') show(activeIndex - 1);
-    else if (event.key === 'ArrowRight') show(activeIndex + 1);
-  });
 
   if (window.location.hash.toLowerCase() === '#fivem') {
     const fivemTab = document.getElementById('tab-fivem');

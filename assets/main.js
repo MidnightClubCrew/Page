@@ -138,51 +138,78 @@ document.querySelectorAll('.gallery-tab').forEach(tab => {
 })();
 
 /* ========== GALLERY LIGHTBOX ========== */
+// One controller for the whole page. Each album (Legacy, FiveM) hands it its own list of
+// photos through window.MCLightbox.open(), so "next/previous" never mixes albums.
 (() => {
   const dialog = document.getElementById('gallery-lightbox');
   if (!dialog) return;
-  const triggers = Array.from(document.querySelectorAll('[data-lightbox]'));
-  if (!triggers.length) return;
   const image = dialog.querySelector('.lightbox-image');
   const caption = dialog.querySelector('.lightbox-caption');
   const counter = dialog.querySelector('.lightbox-counter');
   const closeBtn = dialog.querySelector('.lightbox-close');
   const prevBtn = dialog.querySelector('.lightbox-prev');
   const nextBtn = dialog.querySelector('.lightbox-next');
+  const filmstrip = document.getElementById('lightbox-filmstrip');
+  const THUMB_TR = '?tr=w-180,h-110,c-at_max,f-auto,q-65';
+
+  let items = [];
   let activeIndex = 0;
   let previousFocus = null;
-  const visibleTriggers = () => triggers.filter(item => item.getClientRects().length && item.closest('.gallery-section.active'));
-  const list = () => visibleTriggers();
+
+  function buildFilmstrip() {
+    if (!filmstrip) return;
+    filmstrip.replaceChildren();
+    items.forEach((item, index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'filmstrip-thumb';
+      button.setAttribute('aria-label', 'Preview photo ' + (index + 1));
+      const img = document.createElement('img');
+      img.src = item.thumb || (item.full + THUMB_TR);
+      img.alt = '';
+      img.loading = 'lazy';
+      button.appendChild(img);
+      button.addEventListener('click', () => show(index));
+      filmstrip.appendChild(button);
+    });
+  }
+
   function show(index) {
-    const items = list();
     if (!items.length) return;
     activeIndex = (index + items.length) % items.length;
     const item = items[activeIndex];
-    const thumb = item.querySelector('img');
-    image.src = item.dataset.full || item.href;
-    image.alt = thumb?.alt || 'MidnightClub gallery photo';
-    caption.textContent = thumb?.alt || '';
+    image.src = item.full;
+    image.alt = item.alt || 'MidnightClub gallery photo';
+    caption.textContent = item.caption || item.alt || '';
     counter.textContent = (activeIndex + 1) + ' / ' + items.length;
+    if (filmstrip) filmstrip.querySelectorAll('.filmstrip-thumb').forEach((thumb, i) => {
+      thumb.classList.toggle('active', i === activeIndex);
+      if (i === activeIndex) thumb.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+    });
   }
-  function open(index) {
-    previousFocus = document.activeElement;
-    show(index);
+
+  function open(list, index, trigger) {
+    if (!list || !list.length) return;
+    previousFocus = trigger || document.activeElement;
+    items = list;
+    buildFilmstrip();
+    show(index || 0);
     dialog.classList.add('is-open');
     dialog.setAttribute('aria-hidden', 'false');
     document.body.classList.add('lightbox-open');
     closeBtn.focus();
   }
+
   function close() {
     dialog.classList.remove('is-open');
     dialog.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('lightbox-open');
     image.removeAttribute('src');
+    items = [];
+    if (filmstrip) filmstrip.replaceChildren();
     if (previousFocus && previousFocus.focus) previousFocus.focus();
   }
-  triggers.forEach(trigger => trigger.addEventListener('click', event => {
-    event.preventDefault();
-    open(list().indexOf(trigger));
-  }));
+
   closeBtn.addEventListener('click', close);
   prevBtn.addEventListener('click', () => show(activeIndex - 1));
   nextBtn.addEventListener('click', () => show(activeIndex + 1));
@@ -193,11 +220,26 @@ document.querySelectorAll('.gallery-tab').forEach(tab => {
     else if (event.key === 'ArrowLeft') show(activeIndex - 1);
     else if (event.key === 'ArrowRight') show(activeIndex + 1);
     else if (event.key === 'Tab') {
-      const controls = [closeBtn, prevBtn, nextBtn];
-      const first = controls[0], last = controls[controls.length - 1];
+      const first = closeBtn, last = nextBtn;
       if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
     }
+  });
+
+  window.MCLightbox = { open };
+
+  // Legacy album: photos are plain links marked with data-lightbox
+  document.querySelectorAll('[data-lightbox]').forEach(trigger => {
+    trigger.addEventListener('click', event => {
+      event.preventDefault();
+      const section = trigger.closest('.gallery-section') || document;
+      const group = Array.from(section.querySelectorAll('[data-lightbox]'));
+      const list = group.map((link, i) => {
+        const alt = link.querySelector('img')?.alt || 'MidnightClub gallery photo';
+        return { full: link.dataset.full || link.href, alt, caption: 'LEGACY MEETS · PHOTO ' + (i + 1) };
+      });
+      open(list, group.indexOf(trigger), trigger);
+    });
   });
 })();
 
