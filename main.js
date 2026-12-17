@@ -332,3 +332,23 @@ document.querySelectorAll('[data-share-page]').forEach(button => {
     }
   });
 });
+
+/* ========== HOST AVATAR FALLBACK ========== */
+// Avatars whose ImageKit URL was given without a file extension: try common extensions,
+// then fall back to the host's initial so the card never shows a broken image.
+document.querySelectorAll('img[data-avatar-base]').forEach(img => {
+  const base = img.dataset.avatarBase;
+  const exts = ['.png', '.webp', '.jpg', '.jpeg'];
+  let i = 0;
+  img.addEventListener('error', function onError() {
+    if (i < exts.length) { img.src = base + exts[i++]; return; }
+    img.removeEventListener('error', onError);
+    img.removeAttribute('src');
+    img.style.display = 'none';
+    const holder = img.parentElement;
+    holder.classList.add('host-avatar--initial');
+    holder.setAttribute('role', 'img');
+    holder.setAttribute('aria-label', img.alt);
+    holder.dataset.initial = (img.alt || '?').trim().charAt(0).toUpperCase();
+  });
+});

@@ -2023,3 +2023,10 @@ img { height: auto; }
   .lightbox .lightbox-next { right: 8px; }
   .lightbox .lightbox-close { top: 14px; right: 14px; }
 }
+
+/* ========== HOST COLLABORATORS ========== */
+.host-collaborators { padding-top: 20px; }
+.host-collaborators .section-head { border-top: 1px solid var(--line); padding-top: 56px; }
+.host-avatar--initial { display: grid; place-items: center; background: var(--gradient-btn); }
+.host-avatar--initial::after { content: attr(data-initial); font: 900 44px var(--font-display); color: #14080a; }
+@media (min-width: 981px) { .host-collaborators .host-list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; } .host-collaborators .host-card { padding: 30px 20px; } }
