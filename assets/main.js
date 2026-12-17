@@ -117,6 +117,52 @@ document.querySelectorAll('.gallery-tab').forEach(tab => {
   });
 });
 
+/* ========== HERO TITLE: FAULTY NEON ========== */
+(() => {
+  const title = document.querySelector('.hero-title');
+  if (!title || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const letters = Array.from(title.querySelectorAll('.letter'));
+  const words = [Array.from(title.querySelectorAll('.hero-midnight .letter')), Array.from(title.querySelectorAll('.hero-club .letter'))];
+  if (!letters.length) return;
+  const rand = (min, max) => min + Math.random() * (max - min);
+  const pick = list => list[Math.floor(Math.random() * list.length)];
+  const CLASSES = ['nf-a', 'nf-b', 'nf-out'];
+
+  const fire = (el, type, delay) => {
+    if (CLASSES.some(c => el.classList.contains(c))) return;
+    el.style.setProperty('--d', String(Math.round(delay || 0)));
+    el.classList.add(type);
+  };
+  title.addEventListener('animationend', event => {
+    if (!event.animationName.startsWith('neon-')) return;
+    event.target.classList.remove(...CLASSES);
+  });
+
+  // one "dying tube" that fails far more often than the rest
+  const weak = pick(letters);
+  (function failingTube() {
+    fire(weak, Math.random() < 0.5 ? 'nf-a' : 'nf-b');
+    setTimeout(failingTube, rand(900, 2600));
+  })();
+
+  // random glitches on the rest of the sign
+  (function glitch() {
+    if (!document.hidden) {
+      const roll = Math.random();
+      if (roll < 0.62) {                       // a single letter stutters
+        fire(pick(letters), Math.random() < 0.6 ? 'nf-a' : 'nf-b');
+      } else if (roll < 0.9) {                 // 2-3 neighbouring letters fail together
+        const word = pick(words);
+        const start = Math.floor(Math.random() * Math.max(1, word.length - 2));
+        word.slice(start, start + (Math.random() < 0.5 ? 2 : 3)).forEach((el, i) => fire(el, 'nf-a', i * 70));
+      } else {                                 // power cut: a whole word drops out
+        pick(words).forEach((el, i) => fire(el, 'nf-out', i * 45));
+      }
+    }
+    setTimeout(glitch, rand(500, 2200));
+  })();
+})();
+
 /* ========== CINEMATIC REVEALS ========== */
 (() => {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
