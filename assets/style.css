@@ -924,12 +924,7 @@ img { max-width: 100%; display: block; }
   background-size: contain;
   opacity: 0.32;
 }
-.page-hero--collab::after {
-  background-image: url('https://ik.imagekit.io/MidnightClub/WEBSITE%20MIDNIGHT/website%20images/33be66992568bf4c0d0fac9c858f9d1c04fb1dc2_512-removebg-preview.png?updatedAt=1795227710072');
-  background-position: right center;
-  background-size: contain;
-  opacity: 0.32;
-}
+.page-hero--collab::after { background-image: none; }
 .page-hero-inner {
   max-width: var(--max);
   margin: auto;
@@ -1905,3 +1900,15 @@ img { height: auto; }
 /* Safety net: only the new Midnight Radio markup (home page) may render. Hides leftovers of the
    old player if an outdated HTML file is still deployed on a sub-page. */
 .music-player:not(:has(.mp-header)) { display: none !important; }
+
+/* Collab Crews hero: two logos side by side as a wallpaper (new logo to the left of the original) */
+.hero-logos {
+  position: absolute; z-index: 0; top: 0; bottom: 0; right: 4%;
+  display: flex; align-items: center; gap: clamp(8px, 2vw, 28px);
+  padding: 28px 0; opacity: .32; pointer-events: none;
+}
+.hero-logos img { height: 100%; max-height: 320px; width: auto; max-width: 26vw; object-fit: contain; }
+@media (max-width: 900px) {
+  .hero-logos { right: 50%; transform: translateX(50%); opacity: .16; padding: 20px 0; }
+  .hero-logos img { max-width: 40vw; }
+}
