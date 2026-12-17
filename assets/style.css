@@ -1970,3 +1970,53 @@ img { height: auto; }
 @media (prefers-reduced-motion: reduce) {
   .hero-title .letter.nf-a, .hero-title .letter.nf-b, .hero-title .letter.nf-out { animation: none !important; }
 }
+
+/* ========== MOBILE POLISH (V2.5) ========== */
+@media (max-width: 700px) {
+  /* headings inherited the body's 1.65 line-height: far too loose when they wrap */
+  h1, h2, h3, .page-hero h1, .section-head h2, .feature-inner h2, .panel h3, .hero-title { line-height: 1.15; }
+  .page-hero h1 { font-size: clamp(34px, 10.5vw, 46px); letter-spacing: 1px; margin: 10px 0 14px; }
+  .section-head h2, .feature-inner h2 { font-size: clamp(24px, 7.2vw, 30px); }
+  .hero-title { font-size: clamp(60px, 18.5vw, 84px); line-height: .98; }
+
+  /* consistent 24px side gutters: call-to-action boxes were inset ~40px */
+  .feature-band { padding: 44px 24px; }
+  .feature-inner { padding: 26px 22px; gap: 20px; width: 100%; }
+  .feature-inner .btn { width: 100%; justify-content: center; text-align: center; }
+  .section { padding-left: 24px; padding-right: 24px; }
+  .page-hero { padding-left: 24px; padding-right: 24px; }
+
+  /* tidy, full-width tap targets for hero / panel buttons */
+  .hero-actions { flex-direction: column; align-items: stretch; gap: 12px; }
+  .hero-actions .btn { width: 100%; justify-content: center; text-align: center; }
+  .btn { min-height: 46px; }
+
+  .hero p { font-size: 17px; line-height: 1.65; }
+  .section-intro, .page-hero p { font-size: 15px; line-height: 1.6; }
+
+  /* hero counters */
+  .hero-meta { flex-wrap: wrap; gap: 18px 26px; }
+
+  /* footer */
+  .footer-inner { gap: 22px; }
+  .footer-links { gap: 12px 16px; }
+  .footer-links a { padding: 6px 0; }
+
+  /* lightbox: bigger touch targets, filmstrip stays clear of the caption */
+  .lightbox-nav { width: 44px; height: 44px; font-size: 28px; }
+  .lightbox-close { width: 44px; height: 44px; }
+  .lightbox-caption { font-size: 12px; }
+}
+
+/* the fixed Midnight Radio bar must never hide the footer links on the home page */
+@media (max-width: 980px) {
+  body:has(.music-player) .footer { padding-bottom: 96px; }
+}
+
+/* lightbox on phones: arrows float over the photo's sides, not on top of the thumbnail strip */
+@media (max-width: 700px) {
+  .lightbox .lightbox-nav { top: 42%; bottom: auto; transform: translateY(-50%); background: rgba(0,0,0,.45); }
+  .lightbox .lightbox-prev { left: 8px; }
+  .lightbox .lightbox-next { right: 8px; }
+  .lightbox .lightbox-close { top: 14px; right: 14px; }
+}
