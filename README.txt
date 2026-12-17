@@ -25,11 +25,11 @@ FEATURES
 - Hosts: only Bassani_ and BLACKGHOSTz4, with bios and photos
 - Gallery: Legacy / FiveM tabs (FiveM already includes Fenrir photos)
 - Rules: community rules page
-- Floating music player (ready for tracks)
+- Midnight Radio player: home page only, starts compact, autoplays on load (see notes)
 
 HOW TO USE
 1. Open index.html in a browser.
-2. To add music, edit assets/main.js and fill the TRACKS array:
+2. To add music, edit assets/player.js and fill the TRACKS array:
    { title: "Track Name", artist: "Artist", src: "assets/music/filename.mp3" }
 3. Upload the folder to GitHub Pages or any static hosting provider.
 
@@ -37,3 +37,10 @@ NOTES
 - Responsive layout (desktop / tablet / mobile)
 - Google Fonts and external images require an internet connection
 - No backend, CMS, or login system
+
+MUSIC PLAYER / NAVIGATION (V2.2)
+- The player lives only on index.html (assets/player.js). It always starts in compact mode.
+- Autoplay: browsers block sound until the visitor interacts with the page. The player tries to
+  start on load; if the browser refuses, it starts on the visitor's first click, tap or key press.
+- Internal links open in a new browser tab (target="_blank"), so the home page keeps playing.
+- Only one Midnight Radio plays at a time across open tabs.
